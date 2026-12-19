@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Satoshi Parity Tracker</title>
+<title>Satoshi Parity Tracker – Bitcoin Satoshi Value by Currency</title>
+<meta name="description" content="Track how close global currencies are to Bitcoin satoshi parity. Compare sats per unit, BTC price by currency, and parity status with live data.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="author" content="Satoshi Parity Tracker">
+<meta name="keywords" content="satoshi parity, bitcoin satoshi, sats per currency, bitcoin price by currency, satoshi value, BTC parity tracker">
+<link rel="canonical" href="https://desiatlas.github.io/SatoshiParityTracker/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satoshi Parity Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Satoshi Parity Tracker – Bitcoin Satoshi Value by Currency">
+<meta property="og:description" content="Track how close global currencies are to Bitcoin satoshi parity. Compare sats per unit, BTC price by currency, and parity status with live data.">
+<meta property="og:url" content="https://desiatlas.github.io/SatoshiParityTracker/">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Satoshi Parity Tracker – Bitcoin Satoshi Value by Currency">
+<meta name="twitter:description" content="Track how close global currencies are to Bitcoin satoshi parity. Compare sats per unit, BTC price by currency, and parity status with live data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -169,6 +187,27 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px;padding
   .controls{display:none}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Satoshi Parity Tracker",
+  "url": "https://desiatlas.github.io/SatoshiParityTracker/",
+  "description": "A live dashboard that tracks how close global currencies are to Bitcoin satoshi parity, showing sats per unit, BTC price by currency, and parity status.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Satoshi parity",
+    "description": "Satoshi parity occurs when one unit of a currency is worth at least one satoshi (1/100,000,000 BTC)."
+  }
+}
+</script>
 </head>
 <body>
 <main>
@@ -177,6 +216,9 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px;padding
       <div class="eyebrow">Live Satoshi Parity Dashboard</div>
       <h1>Satoshi Parity Tracker</h1>
       <p class="intro">Track how close global currencies are to satoshi parity. Parity is reached when one unit of a currency is worth at least one satoshi (1/100,000,000 BTC).</p>
+      <noscript>
+        <p class="intro" style="margin-top:10px;color:#b45309;"><strong>JavaScript is required.</strong> This dashboard loads live Bitcoin and currency data to calculate satoshi parity. Please enable JavaScript to view the full table and map.</p>
+      </noscript>
     </div>
     <div class="topbar-actions">
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
@@ -278,8 +320,32 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;margin-top:18px;padding
     </div>
   </section>
 
+  <section class="card panel" aria-label="About satoshi parity" style="margin-top:16px;">
+    <div class="panel-header">
+      <h2 class="panel-title">About Satoshi Parity</h2>
+      <div class="panel-hint">Methodology &amp; sources</div>
+    </div>
+    <div class="formula">
+      <div class="formula-item">
+        <b>What is satoshi parity?</b>
+        <span>Satoshi parity happens when one unit of a local currency equals one satoshi (0.00000001 BTC). As Bitcoin's value rises relative to a currency, that currency gets closer to parity.</span>
+      </div>
+      <div class="formula-item">
+        <b>How is it calculated?</b>
+        <span>We calculate <strong style="color:var(--text)">sats per unit = 100,000,000 ÷ (BTC price in USD × units per USD)</strong>. A value at or below 1 sat means the currency has reached satoshi parity.</span>
+      </div>
+      <div class="formula-item">
+        <b>Data sources</b>
+        <span>Bitcoin price is loaded live from <a href="https://www.coingecko.com/" rel="noopener noreferrer" target="_blank" style="color:var(--accent);text-decoration:none;">CoinGecko</a> and fiat exchange rates from <a href="https://www.exchangerate-api.com/" rel="noopener noreferrer" target="_blank" style="color:var(--accent);text-decoration:none;">open.er-api.com</a>. Values refresh every 30 minutes.</span>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    Bitcoin price is fetched live from CoinGecko and refreshed every 30 minutes. Fiat rates are fetched from open.er-api.com. Figures may differ from your local feed. Not financial advice.<br>
+    Bitcoin price is fetched live from CoinGecko and refreshed every 30 minutes.<br>
+    Fiat rates are fetched from open.er-api.com.<br>
+    Figures may differ from your local feed.<br>
+    Not financial advice.<br>
     For feedback, please send an email to <a href="mailto:desiatlas1@proton.me" style="color:var(--accent);text-decoration:none;">desiatlas1@proton.me</a>.
   </footer>
 </main>
@@ -383,8 +449,8 @@ function render() {
   });
 
   document.getElementById("rows").innerHTML = rows.length ? rows.map(r => `
-    <tr class="${r.code === "INR" ? "hl" : ""}">
-      <td><span class="currency-name">${r.name}</span>${r.code === "INR" ? ' <span class="muted">· home</span>' : ""}</td>
+    <tr class="${(r.code === "INR" || r.code === "USD") ? "hl" : ""}">
+      <td><span class="currency-name">${r.name}</span></td>
       <td class="muted">${r.code}</td>
       <td class="num">${fmtUnits(r.units)}</td>
       <td class="num">${fmtBtc(r.btcu)}</td>
