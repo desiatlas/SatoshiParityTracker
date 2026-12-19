@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://desiatlas.github.io/SatoshiParityTracker/sitemap.xml
+Sitemap: https://www.satoshiparitytracker.com/sitemap.xml
